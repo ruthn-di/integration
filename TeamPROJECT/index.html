@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"rel="stylesheet"/>
+    <title>Canapé & chaise confortable | Boutique deco intérieure</title>
+    <meta name="description"content="Découvrez notre sélection de Canapé avec de très beau design pour sublimer votre intérieure."/>
+    <meta name="keywords"content="meuble, design, salon, chambre, decoration"/>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body >
+    <nav class="w-full flex items-center justify-between px-6 py-4 bg-white">
+      <div class="flex items-center space-x-6">
+        <!--logo-->
+        <a href="#">
+          <img
+            src="./Images/Logo.png"
+            alt="Logo Shop meuble"
+            class="w-20 h-auto"
+          />
+        </a>
+        <!--les liens de gauche-->
+        <div class="hidden md:flex space-x-6 font-semibold text-gray-700">
+          <a href="#" class="hover:text-blue-600 no-underline">HOME</a>
+          <a href="#" class="hover:text-blue-600 no-underline">SHOP</a>
+          <a href="#" class="hover:text-blue-600 no-underline">MAGAZINE</a>
+     </div>
+      </div>
+      <div class="flex items-center space-x-6">
+        <!-- icone panier -->
+        <a href="#">
+          <img
+            src="./Images/Cart Button.png"
+            alt="panier achat"
+            class="w-8 h-auto"
+          />
+        </a>
+        <!-- login -->
+        <a
+          href="#"
+          class="hidden md:flex font-medium text-gray-700 hover:text-blue-600"
+          >LOGIN</a
+        >
+        <!-- Menu Burger -->
+        <div class="relative inline-block">
+          <button
+            id="menu-burger"
+            onclick="toggleMenu()"
+            class="md:hidden text-gray-700 focus:outline-none"
+          >
+            <svg
+              class="w-8 h-8"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 20 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M4 6h16M4 12h16M4 18h16"
+              ></path>
+            </svg>
+          </button>
+          <div
+            id="menu"
+            class="hidden absolute right-0 z-10 mt-2 w-56 display:none origin-top-right divide-y divide-gray-200 rounded-md bg-white shadow-lg ring-1 ring-black/5"
+          >
+            <a href="#" class="block px-4 py-2 text-sm hover-text-gray-700"
+              >HOME</a
+            >
+            <a href="#" class="block px-4 py-2 text-sm hover-text-gray-700"
+              >SHOP</a
+            >
+            <a href="#" class="block px-4 py-2 text-sm hover-text-gray-700"
+              >MAGAZINE</a
+            >
+            <div class="p-1 space-y-5">
+              <a href="#" class="block px-4 py-2 text-sm hover-text-gray-700"
+                >LOGIN</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <div class="w-full md:px-4">
+      <div class="flex flex-col lg:flex-row justify-between max-w-8xl mx-auto space-y-4 lg:space-y-2 lg:space-x-4">
+        <!--  logo + input -->
+       <div class=" relative w-full">
+    <div class="flex items-center w-full px-4 py-2 space-x-8">
+        
+      <a href="#"><img src="./Images/Search.png" alt="recherche articles" class="w-10 h-auto ml-5 mr-4" /></a>
+        <input type="search"placeholder="Search" value="living room" class="w-full py-1 outline-none font-bold text-lg md:w-3/4"/> 
+        <!-- Zone texte + icônes à droite -->
+       <div class="absolute right-2 mt-1 text-sm text-gray-500 flex items-center
+              md:top-1/2 md:-translate-y-1/2 md:right-2
+              bottom-[-1.8rem] md:bottom-auto">
+            <span class="font-roboto">Powered by</span>
+            <span class="font-roboto ml-1 text-black">Algolia</span>
+            <a href="#"><img src="./Images/Sajari Logo.png" alt="moteur recherche" class="w-5 h-auto ml-2" /></a>
+        </div>
+        </div>
+         <!-- Barre noire -->
+        <p class="w-[93%] h-[2px] bg-black mt-1 ml-22 "></p>
+      
+    </div>
+        <!-- Bloc SELECT -->
+        <div class="md:w-[20%] flex flex-col">
+          <select name="options" id="selectedOptions" class="w-full border-b border-gray-300 py-5 px-2 rounded-md shadow-sm">
+            <option value="match">Best match</option>
+          </select>
+          <div class="w-[20%] h-0.5 bg-gray-200 mt-2"></div>
+        </div>
+      </div>
+    </div>
+    <!-- Contenu principale -->
+    <main class="w-full h-auto px-2">
+      <!-- Première section -->
+      <section
+        class="w-full h-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7 mb-7"
+      >
+        <!-- Select et options -->
+        <div class="hidden md:block w-full h-auto">
+          <!-- Titre -->
+          <label for="titre" class="text-gray-300 text-semibold px-3"
+            >FILTER BY</label
+          >
+          <!-- Collection select & options -->
+          <select
+            name="collection"
+            id="collection"
+            class="w-full border-b border-gray-300 py-5 px-2 rounded-md shadow-sm"
+          >
+            <option value="collection">Collection</option>
+            <option value="collection">Collection 1</option>
+            <option value="collection">Collection 2</option>
+          </select>
+          <!-- Color select & options -->
+          <select
+            name="color"
+            id="color"
+            class="w-full border-b border-gray-300 py-5 px-2 rounded-md shadow-sm"
+          >
+            <option value="collection">Color</option>
+            <option value="collection">Color 1</option>
+            <option value="collection">Color 2</option>
+          </select>
+          <!-- Category select & options -->
+          <select
+            name="category"
+            id="category"
+            class="w-full border-b border-gray-300 py-5 px-2 rounded-md shadow-sm"
+          >
+            <option value="collection">Category</option>
+            <option value="collection">Category 1</option>
+            <option value="collection">Category 2</option>
+          </select>
+          <!-- Input du price range -->
+          <div class="w-full h-auto py-8 px-3">
+            <label for="rangePrice">Price Range</label>
+            <input
+              type="range"
+              name="rangePrice"
+              id="rangePrice"
+              min="0"
+              max="10000"
+              step="100"
+              class="w-full h-0.5 thumb-white appearance-none bg-gray-300"
+            />
+            <div class="flex justify-between text-sm font-roboto py-4">
+              <p>$<span>0</span></p>
+              <p>$<span>10,000+</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="md:hidden w-full h-auto">
+          <!-- Collection select & options -->
+          <select
+            name="options"
+            id="selectedOptions"
+            class="w-full border-b border-gray-300 py-5 px-2 rounded-md shadow-sm"
+          >
+            <option value="Option">Filters</option>
+            <option value="Option1">Collection</option>
+            <option value="Option2">Color</option>
+            <option value="Option3">Category</option>
+          </select>
+        </div>
+        <!-- Premier cadre -->
+        <div class="w-full h-auto">
+          <img src="./Images/C1S1.jpg" alt="Coombes" class="w-full" />
+          <div class="flex justify-between">
+            <div>
+              <p class="font-semibold">Coombes</p>
+            </div>
+            <div>
+              <span class="text-sm">$2,600</span>
+            </div>
+          </div>
+          <div>
+            <span class="text-sm text-gray-300">LOUNGE</span>
+            <div class="flex justify-between">
+              <div class="flex space-x-1">
+                <img src="./Images/Star - On.png" alt="" />
+                <img src="./Images/Star - On.png" alt="" />
+                <img src="./Images/Star - On.png" alt="" />
+                <img src="./Images/Star - On.png" alt="" />
+                <img src="./Images/Star.png" alt="" />
+              </div>
+              <div>
+                <img src="./Images/Cart Button.png" alt="" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Deuxième cadre -->
+        <div class="w-full h-auto">
+          <img src="./Images/C2S1.jpg" alt="Keeve Set" class="w-full" />
+          <div class="flex justify-between">
+            <div>
+              <p class="font-semibold">Keeve Set</p>
+            </div>
+            <div>
+              <span class="text-sm">$590</span>
+            </div>
+          </div>
+          <div>
+            <span class="text-sm text-gray-300">TABLE & CHAIRS</span>
+            <div class="flex justify-between">
+              <div class="flex space-x-1">
+                <img src="./Images/Star - On.png" alt="" />
+                <img src="./Images/Star - On.png" alt="" />
+                <img src="./Images/Star - On.png" alt="" />
+                <img src="./Images/Star - On.png" alt="" />
+                <img src="./Images/Star.png" alt="" />
+              </div>
+              <div>
+                <img src="./Images/Cart Button.png" alt="" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Troisième cadre -->
+        <div class="w-full h-auto">
+          <img src="./Images/C3S1.png" alt="Nillè" class="w-full" />
+          <div class="flex justify-between">
+            <div>
+              <p class="font-semibold">Nillè</p>
+            </div>
+            <div>
+              <span class="text-sm">$950</span>
+            </div>
+          </div>
+          <div>
+            <span class="text-sm text-gray-300">ARMCHAIR</span>
+            <div class="flex justify-between">
+              <div class="flex space-x-1">
+                <img src="./Images/Star - On.png" alt="" />
+                <img src="./Images/Star - On.png" alt="" />
+                <img src="./Images/Star - On.png" alt="" />
+                <img src="./Images/Star - On.png" alt="" />
+                <img src="./Images/Star.png" alt="" />
+              </div>
+              <div>
+                <img src="./Images/Cart Button.png" alt="" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Deuxième section -->
+      <section
+        class="hidden md:grid md:grid-cols-2 lg:grid-cols-4 w-full h-auto gap-7"
+      >
+        <!-- Premier cadre -->
+        <div class="w-full h-auto">
+          <img src="./Images/C1S2.jpg" alt="Blanko" class="w-full" />
+          <div class="flex justify-between">
+            <div>
+              <p class="font-semibold">Blanko</p>
+            </div>
+            <div>
+              <span class="text-sm">$90</span>
+            </div>
+          </div>
+          <div>
+            <span class="text-sm text-gray-300">SIDE TABLE</span>
+            <div class="flex justify-between">
+              <div class="flex space-x-1">
+                <img src="./Images/Star - On.png" alt="" />
+                <img src="./Images/Star - On.png" alt="" />
+                <img src="./Images/Star - On.png" alt="" />
+                <img src="./Images/Star - On.png" alt="" />
+                <img src="./Images/Star.png" alt="" />
+              </div>
+              <div>
+                <img src="./Images/Cart Button.png" alt="" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Deuxième cadre -->
+        <div class="w-full h-auto">
+          <img src="./Images/C2S2.jpg" alt="Momo" class="w-full" />
+          <div class="flex justify-between">
+            <div>
+              <p class="font-semibold">Momo</p>
+            </div>
+            <div>
+              <span class="text-sm">$890</span>
+            </div>
+          </div>
+          <div>
+            <span class="text-sm text-gray-300">SHELVES</span>
+            <div class="flex justify-between">
+              <div class="flex space-x-1">
+                <img src="./Images/Star - On.png" alt="" />
+                <img src="./Images/Star - On.png" alt="" />
+                <img src="./Images/Star - On.png" alt="" />
+                <img src="./Images/Star - On.png" alt="" />
+                <img src="./Images/Star.png" alt="" />
+              </div>
+              <div>
+                <img src="./Images/Cart Button.png" alt="" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Troisième cadre -->
+        <div class="w-full h-auto">
+          <img src="./Images/C3S2.jpg" alt="Penemillè" class="w-full" />
+          <div class="flex justify-between">
+            <div>
+              <p class="font-semibold">Penemillè</p>
+            </div>
+            <div>
+              <span class="text-sm">$120</span>
+            </div>
+          </div>
+          <div>
+            <span class="text-sm text-gray-300">CHAIR</span>
+            <div class="flex justify-between">
+              <div class="flex space-x-1">
+                <img src="./Images/Star - On.png" alt="" />
+                <img src="./Images/Star - On.png" alt="" />
+                <img src="./Images/Star - On.png" alt="" />
+                <img src="./Images/Star - On.png" alt="" />
+                <img src="./Images/Star.png" alt="" />
+              </div>
+              <div>
+                <img src="./Images/Cart Button.png" alt="" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Quatrième cadre -->
+        <div class="w-full h-auto">
+          <img src="./Images/C4S2.jpg" alt="Kappu" class="w-full" />
+          <div class="flex justify-between">
+            <div>
+              <p class="font-semibold">Kappu</p>
+            </div>
+            <div>
+              <span class="text-sm">$420</span>
+            </div>
+          </div>
+          <div>
+            <span class="text-sm text-gray-300">SHELVES</span>
+            <div class="flex justify-between">
+              <div class="flex space-x-1">
+                <img src="./Images/Star - On.png" alt="" />
+                <img src="./Images/Star - On.png" alt="" />
+                <img src="./Images/Star - On.png" alt="" />
+                <img src="./Images/Star - On.png" alt="" />
+                <img src="./Images/Star.png" alt="" />
+              </div>
+              <div>
+                <img src="./Images/Cart Button.png" alt="" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="w-full h-auto px-3">
+      <section
+        class="hidden md:flex w-1/2 h-auto justify-between items-center py-8"
+      >
+        <p
+          class="bg-black text-white w-10 h-10 border border-black flex justify-center items-center"
+        >
+          1
+        </p>
+        <p>2</p>
+        <p>3</p>
+        <p>4</p>
+        <p>5</p>
+        <p>6</p>
+        <p>7</p>
+        <p>8</p>
+        <p>9</p>
+        <p>10</p>
+        <p><i class="fa-solid fa-chevron-right"></i></p>
+      </section>
+      <section
+        class="md:hidden w-full h-auto flex justify-between items-center py-8"
+      >
+        <p
+          class="bg-black text-white w-10 h-10 border border-black flex justify-center items-center"
+        >
+          1
+        </p>
+        <p>2</p>
+        <p>3</p>
+        <p>4</p>
+        <p><i class="fa-solid fa-chevron-right"></i></p>
+      </section>
+    </footer>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const burger = document.getElementById("menu-burger");
+        const menu = document.getElementById("menu");
+        burger.addEventListener("click", () => {
+          menu.classList.toggle("hidden");
+        });
+      });
+    </script>
+  </body>
+</html>
